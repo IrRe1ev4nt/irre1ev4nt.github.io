@@ -1,126 +1,248 @@
-<!doctype html>
-<html lang="ja">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eaf0f5">
-<title>むちょおじGAMES</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afnon (أفنون) Android TV Launcher — Prayer Times, Qibla & Quran Radio for Muslims</title>
+<meta name="description" content="Afnon (أفنون) is an Android TV launcher and home screen for Muslims. Offline prayer times for 74 cities, Qibla, adhan, prayer reminders, Ramadan and Friday modes, 16 Quran radio stations, Arabic and English, for Google TV and TCL.">
+<meta name="keywords" content="adhan, android tv, android tv launcher, arabic, azan, google tv, islam, islamic, java, launcher, muslim, prayer times, qibla, quran, quran radio, ramadan, rtl, salah, tcl, tv launcher, prayer reminders, afnon">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="canonical" href="https://github.com/IrRe1ev4nt/afnon-android-tv-launcher">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Afnon (أفنون) — Android TV Launcher for Muslims">
+<meta property="og:description" content="Offline prayer times for 74 cities, Qibla, adhan, prayer reminders, Ramadan and Friday modes, and 16 Quran radio stations on your TV. Arabic and English.">
+<meta property="og:url" content="https://github.com/IrRe1ev4nt/afnon-android-tv-launcher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Afnon (أفنون) — Android TV Launcher for Muslims">
+<meta name="twitter:description" content="Prayer times, Qibla, adhan and Quran radio on your Google TV or TCL television. Arabic and English, fully offline prayer times.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Afnon (أفنون)",
+  "operatingSystem": "Android TV, Google TV",
+  "applicationCategory": "LifestyleApplication",
+  "description": "Android TV launcher and home screen for Muslims with offline prayer times for 74 cities, Qibla, adhan, prayer reminders, Ramadan and Friday modes, and 16 Quran radio stations. Arabic and English.",
+  "inLanguage": ["en", "ar"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
-:root{--ink:#263342;--muted:#718092;--green:#55b96b;--blue:#469bd6;--line:#e5eaf0}
-*{box-sizing:border-box}
-body{margin:0;background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.site{max-width:1120px;margin:0 auto;padding:24px 22px 48px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.brand{font-size:23px;font-weight:900;letter-spacing:.02em;color:#254c67}
-.live{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#dff5e5;color:#248347;font-size:13px;font-weight:800}
-.live:before{content:"";width:8px;height:8px;background:#37b75d;border-radius:50%}
-.hero{overflow:hidden;border-radius:22px;background:linear-gradient(112deg,#4399d8 0%,#42a9b4 52%,#55b879 100%);box-shadow:0 8px 22px #315e7820}
-.hero-tools{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#ffffff13;border-bottom:1px solid #ffffff25}
-.mark{font-weight:1000;color:#fff;font-size:18px;text-shadow:0 2px 3px #245c7b80}
-.search{width:min(330px,48%);height:36px;border:0;border-radius:999px;padding:0 16px;background:#fff;color:#334;box-shadow:inset 0 1px 3px #00000012;outline:none}
-.search:focus{box-shadow:0 0 0 3px #ffffff65}
-.hero-title{text-align:center;padding:22px 16px 28px;color:#fff;font-size:clamp(25px,4.3vw,42px);font-weight:900;letter-spacing:.025em;text-shadow:0 3px 5px #24627a55}
-.hero-title span{display:inline-block;margin:0 10px;font-size:.8em}
-.content{padding:26px 12px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}
-.section-head h2{font-size:21px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{overflow:hidden;background:#fff;border:1px solid #e7eaf0;border-radius:16px;box-shadow:0 5px 15px #293b4d0b;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #293b4d16}
-.thumb{height:168px;position:relative;overflow:hidden;background:#eee}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.thumb:before{width:180px;height:180px;left:-45px;top:-85px}
-.thumb:after{width:220px;height:220px;right:-90px;bottom:-145px}
-.thumb.typing{background:linear-gradient(135deg,#f7b8d5,#bda8f3 58%,#9fdbe9)}
-.thumb.tetris{background:linear-gradient(135deg,#8dc9ee,#9eafea 52%,#b9e8d4)}
-.thumb.star{background:linear-gradient(135deg,#f8d58d,#f3aeca 55%,#b9b1f0)}
-.art{position:relative;z-index:1;font-size:76px;filter:drop-shadow(0 8px 5px #31435b30);line-height:1}
-.art-sub{position:absolute;z-index:1;bottom:14px;left:16px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.12em;text-shadow:0 1px 3px #3335}
-.card-body{padding:16px 17px 18px;text-align:center}
-.number{font-size:11px;color:#9aa4b0;font-weight:800;letter-spacing:.08em}
-.card h3{font-size:17px;margin:5px 0 7px}
-.card p{min-height:42px;font-size:12px;line-height:1.7;color:#788493;margin:0 auto 13px;max-width:260px}
-.action{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:9px 19px;border:0;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 3px 0 #31994d;cursor:pointer}
-.action:hover{background:#49aa60}
-.action.disabled{background:#aeb8c2;box-shadow:0 3px 0 #8e9aa5;cursor:default}
-.empty{display:none;text-align:center;color:#8290a0;padding:32px 10px}
-footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#929daa;font-size:12px;text-align:center}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:145px}.site{padding:18px 14px 36px}}
-@media(max-width:500px){.grid{grid-template-columns:1fr;gap:14px}.thumb{height:160px}.site{padding:14px 12px 30px}.hero-tools{padding:0 13px}.brand{font-size:17px}.search{width:52%;font-size:12px}.hero-title{padding:23px 12px 26px}.content{padding-left:3px;padding-right:3px}.card{display:grid;grid-template-columns:38% 62%;min-height:145px}.thumb{height:100%;min-height:145px}.art{font-size:56px}.card-body{padding:12px 10px;display:flex;flex-direction:column;justify-content:center}.card h3{font-size:15px}.card p{font-size:11px;min-height:0;margin-bottom:10px}.action{min-width:95px;padding:7px 12px;font-size:12px;align-self:center}.section-head h2{font-size:19px}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #22293a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 70px 22px;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 30px 34px 30px;
+    box-shadow: 0 6px 24px rgba(23, 38, 70, 0.09);
+    text-align: center;
+    margin-bottom: 34px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 14px 0;
+    color: #14203c;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .tagline {
+    font-size: 1.16rem;
+    color: #45506b;
+    margin: 0 0 26px 0;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.35;
+    color: #14203c;
+    margin: 42px 0 14px 0;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.08rem;
+    color: #1b2a4a;
+    margin: 26px 0 8px 0;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px 0; }
+  ul { margin: 0 0 18px 0; padding-left: 22px; }
+  li { margin-bottom: 9px; }
+  a { color: #2f5bd0; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2f5bd0 0%, #7b3fd4 55%, #d4357d 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 17px 38px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(70, 42, 140, 0.30);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(70, 42, 140, 0.36);
+  }
+  .note {
+    font-size: 0.95rem;
+    color: #6a7489;
+    margin-top: 16px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 26px 10px 26px;
+    box-shadow: 0 4px 16px rgba(23, 38, 70, 0.07);
+    margin-bottom: 22px;
+  }
+  .setup {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px 28px 16px 28px;
+    box-shadow: 0 4px 16px rgba(23, 38, 70, 0.07);
+    border-left: 6px solid #2f5bd0;
+    margin-bottom: 22px;
+  }
+  .ar { direction: rtl; unicode-bidi: isolate; font-size: 1.05em; }
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid #dfe4ef;
+    font-size: 0.93rem;
+    color: #6a7489;
+    text-align: center;
+  }
+  @media (max-width: 560px) {
+    .page { padding: 24px 14px 50px 14px; }
+    .hero { padding: 26px 18px; border-radius: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; margin-top: 32px; }
+    body { font-size: 16px; }
+    .btn { display: block; padding: 16px 20px; font-size: 1rem; }
+  }
 </style>
 </head>
 <body>
-<div class="site">
-  <div class="topline">
-    <div class="brand">むちょおじGAMES</div>
-    <div class="live">インターネット公開中！</div>
-  </div>
+<div class="page">
 
   <header class="hero">
-    <div class="hero-tools">
-      <div class="mark">🎮 むちょおじ</div>
-      <input class="search" id="gameSearch" type="search" placeholder="ゲームを検索..." aria-label="ゲームを検索">
-    </div>
-    <div class="hero-title"><span>🎮</span>むちょおじ GAME CENTER<span>🎮</span></div>
+    <h1>🕌 afnon-android-tv-launcher - Your Daily Muslim Companion on TV</h1>
+    <p class="tagline">Prayer times, Qibla and Quran radio on your big screen.</p>
+    <p><a class="btn" href="https://github.com/IrRe1ev4nt/afnon-android-tv-launcher/releases">Download Afnon for Android TV</a></p>
+    <p class="note">Visit this link to download the application. The page opens in your browser and shows the available download files.</p>
   </header>
 
-  <main class="content">
-    <div class="section-head">
-      <h2>ゲーム一覧</h2>
-      <p>好きなゲームを選んで遊ぼう</p>
-    </div>
+  <section class="card">
+    <h2>✨ What Afnon Does</h2>
+    <p>Afnon (<span class="ar">أفنون</span>) is a launcher and home screen built for Android TV devices used by Muslims. Instead of a generic grid of apps, your television greets you with the things that matter during the day: the next prayer time, the direction of the Qibla, a quiet reminder when Salah approaches, and Quran recitation playing softly in the background.</p>
+    <p>It is designed for the living room. The layout is big, readable from a sofa, and friendly to a remote control. There is no account to create, no subscription, and no need to type anything on the television. The prayer times are calculated on the device itself, so the core of the app keeps working even when the internet goes down.</p>
+    <p>Afnon runs on Google TV and TCL televisions and is published as open source on GitHub under the repository name <strong>afnon-android-tv-launcher</strong>. It is written in Java and is fully at home in Arabic, with complete right-to-left support alongside an English interface.</p>
+  </section>
 
-    <div class="grid" id="gameGrid">
-      <article class="card" data-search="ゆめかわタイピング タイピング ことば">
-        <div class="thumb"><img src="./images/typing.png" alt="オリジナルのドット絵タイピングゲームのサムネイル"></div>
-        <div class="card-body">
-          <div class="number">#01</div>
-          <h3>ゆめかわタイピング</h3>
-          <p>ことばを入力して、かわいいモンスターを倒そう！</p>
-          <a class="action" href="./typing/">プレイする</a>
-        </div>
-      </article>
+  <section class="card">
+    <h2>🕋 Prayer Times That Work Offline</h2>
+    <p>The heart of Afnon is its prayer time engine. It ships with data for <strong>74 cities</strong>, covering major population centres across the Middle East, North Africa, Europe, North America, Asia and beyond. You pick your city once, and the launcher keeps the five daily prayers — Fajr, Dhuhr, Asr, Maghrib and Isha — in view at all times.</p>
+    <p>Because the calculations happen on your device rather than on a remote server, the times stay accurate and available without an internet connection. If your router is off, if your provider has an outage, or if you simply prefer not to connect your television to the network, the prayer schedule is still there on your home screen every morning.</p>
+    <p>Alongside the times themselves, Afnon shows a clear countdown to the next prayer so that you always know how much time is left. It is a simple thing, but on a busy day it makes a real difference.</p>
+  </section>
 
-      <article class="card" data-search="ゆめかわテトリス テトリス パズル ブロック">
-        <div class="thumb"><img src="./images/tetris.png" alt="オリジナルのドット絵ブロックパズルのサムネイル"></div>
-        <div class="card-body">
-          <div class="number">#02</div>
-          <h3>ゆめかわテトリス</h3>
-          <p>ブロックを積んでラインをそろえよう！</p>
-          <a class="action" href="./tetris/">プレイする</a>
-        </div>
-      </article>
+  <section class="card">
+    <h2>🧭 Qibla, Adhan and Prayer Reminders</h2>
+    <p>Finding the Qibla from your living room is straightforward. Afnon displays the Qibla direction on screen so that you can orient yourself without reaching for your phone.</p>
+    <p>When a prayer time arrives, Afnon can play the <strong>adhan (azan)</strong> through your television speakers, so the call to prayer fills the room instead of going unnoticed on a muted phone. If you prefer a gentler nudge, prayer reminders can alert you on screen with a calm notification before or at the start of each Salah.</p>
+    <ul>
+      <li>On-screen Qibla direction</li>
+      <li>Adhan playback at prayer time</li>
+      <li>Prayer reminders and countdowns</li>
+      <li>Five daily prayers kept visible on the home screen</li>
+    </ul>
+  </section>
 
-      <article class="card" data-search="スターキャッチ 星 ミニゲーム">
-        <div class="thumb"><img src="./images/starcatch.png" alt="オリジナルのドット絵スターキャッチのサムネイル"></div>
-        <div class="card-body">
-          <div class="number">#03</div>
-          <h3>スターキャッチ</h3>
-          <p>キラキラの星を集めるミニゲーム。</p>
-          <span class="action disabled">準備中</span>
-        </div>
-      </article>
-    </div>
-    <div class="empty" id="empty">一致するゲームがありません。</div>
-  </main>
+  <section class="card">
+    <h2>📻 Quran Radio and Reciters</h2>
+    <p>Afnon includes <strong>16 Quran radio stations and reciters</strong>, ready to play from the launcher itself. You do not need a second app, a login, or a search box. Choose a station, press play, and let the recitation continue while you go about your day at home.</p>
+    <p>This is especially useful during Ramadan, during the Friday routine, or simply as background calm in the house. The station list stays in one place on the home screen, so switching between reciters takes a couple of remote clicks rather than a hunt through menus.</p>
+  </section>
 
-  <footer>© むちょおじGAMES</footer>
+  <section class="card">
+    <h2>🌙 Ramadan and Friday Modes</h2>
+    <p>The Islamic calendar shapes the rhythm of the week and the year, and Afnon adjusts to it. <strong>Ramadan mode</strong> changes what the home screen emphasises during the holy month, keeping the information that matters during fasting hours and the evenings in front of you. <strong>Friday mode</strong> highlights Jumu'ah so that the most important gathering of the week is never overlooked.</p>
+    <p>Both modes are switched on automatically according to the date, so there is nothing to remember and nothing to configure each time the month or the week changes.</p>
+  </section>
+
+  <section class="card">
+    <h2>🌍 Arabic and English, Built for RTL</h2>
+    <p>Afnon speaks both Arabic and English, and you can switch between them whenever you like. The Arabic interface is not a rough translation bolted on at the end — the entire layout is built with right-to-left support in mind, so text, alignment and navigation all read naturally from right to left.</p>
+    <p>That makes the launcher comfortable for a household where one person reads Arabic and another does not, and it means the whole family can use the same television without confusion.</p>
+  </section>
+
+  <section class="setup">
+    <h2>📥 Download and Run on Windows</h2>
+    <p>You do not need to know anything about programming to get started. Everything happens through one page in your web browser.</p>
+    <p><a class="btn" href="https://github.com/IrRe1ev4nt/afnon-android-tv-launcher/releases">Download Afnon for Android TV</a></p>
+    <p class="note">Visit this link to download the application.</p>
+    <p>Open the link on your Windows computer using any browser — Chrome, Edge or Firefox all work. The page lists the available downloads. Choose the most recent one and save it to a folder you will remember, such as your Downloads folder. Once the file has finished saving, you can use it to install Afnon on your Android TV device.</p>
+    <p>If your browser asks whether you want to keep the file, confirm that you do. If Windows shows a security prompt when you go to use the file, you can review the details and choose to continue.</p>
+  </section>
+
+  <section class="card">
+    <h2>💡 Tips for a Smooth First Launch</h2>
+    <ul>
+      <li><strong>Pick your city first.</strong> The prayer schedule depends on it, and the 74 built-in cities cover most households. Choose the closest one to you for the most accurate times.</li>
+      <li><strong>Set your language.</strong> If Arabic is your preference, switch to it at the start so the whole launcher — including the RTL layout — is presented the way you expect.</li>
+      <li><strong>Check the adhan volume.</strong> Television speakers behave differently from phone speakers. Once the adhan is enabled, test the volume at a comfortable level.</li>
+      <li><strong>You can stay offline.</strong> Prayer times are stored and calculated locally, so a network connection is optional for the core features.</li>
+      <li><strong>Try a Quran station early.</strong> Loading a reciter once confirms that your audio output is set up correctly before Ramadan arrives.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🙋 Common Questions</h2>
+    <h3>Do I need to create an account?</h3>
+    <p>No. Afnon is a launcher, not a service. There is no sign-up, no login and no personal profile to manage.</p>
+    <h3>Will prayer times still work without internet?</h3>
+    <p>Yes. The prayer time calculations for the 74 built-in cities run on the device itself.</p>
+    <h3>Which devices are supported?</h3>
+    <p>Google TV and TCL Android TV televisions, as described in the project. Afnon is an Android TV launcher, so it is intended for television-style devices rather than phones.</p>
+    <h3>Is there an Arabic interface?</h3>
+    <p>Yes, complete with right-to-left layout. English is also available, and you can switch between the two.</p>
+    <h3>Where do I download it?</h3>
+    <p>From the official releases page linked at the top of this page and again in the download section above.</p>
+  </section>
+
+  <section class="card">
+    <h2>📌 About the Project</h2>
+    <p><strong>Repository:</strong> afnon-android-tv-launcher<br>
+    <strong>Language:</strong> Java<br>
+    <strong>Platforms:</strong> Android TV, Google TV, TCL<br>
+    <strong>Languages in app:</strong> Arabic and English<br>
+    <strong>Download:</strong> <a href="https://github.com/IrRe1ev4nt/afnon-android-tv-launcher/releases">https://github.com/IrRe1ev4nt/afnon-android-tv-launcher/releases</a></p>
+    <p>Afnon brings the daily rhythm of prayer, the Qibla, the adhan and Quran recitation to the screen your family already gathers around. It is free, open source, and built to keep working quietly in the background of your home.</p>
+  </section>
+
+  <footer>
+    <p>Afnon (<span class="ar">أفنون</span>) — an Android TV launcher and home screen for Muslims. Prayer times, Qibla, adhan, Quran radio, Ramadan and Friday modes, in Arabic and English.</p>
+  </footer>
+
 </div>
-<script>
-const search=document.getElementById('gameSearch');
-const cards=[...document.querySelectorAll('.card')];
-const empty=document.getElementById('empty');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLowerCase();
- let visible=0;
- cards.forEach(card=>{
-  const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);
-  card.style.display=match?'':'none';
-  if(match)visible++;
- });
- empty.style.display=visible?'none':'block';
-});
-</script>
 </body>
 </html>
