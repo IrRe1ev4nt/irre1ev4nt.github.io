@@ -20,6 +20,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .monster{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:white;padding:0;z-index:2}
 .monster .sprite{width:58px;height:58px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #020617) drop-shadow(0 0 7px #a78bfa)}.monster.boss .sprite{width:72px;height:72px;filter:drop-shadow(0 0 10px #fbbf24)}.monster .word{background:#312e81;border:1px solid #818cf8;border-radius:5px;padding:2px 6px;font-weight:900;white-space:nowrap}.monster .hp{width:54px;height:5px;background:#475569;border-radius:5px;overflow:hidden}.monster .hp i{display:block;height:100%;background:#fb7185}
 .overlay{position:absolute;inset:0;z-index:4;background:#020617e8;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}.overlay h2{color:var(--cyan)}
+.arena.menu-open{height:auto;min-height:270px;overflow:visible}.arena.menu-open .overlay{position:relative;inset:auto;min-height:270px}
 input{width:100%;padding:13px;background:#0f172a;border:2px solid #0891b2;border-radius:9px;color:white;text-align:center;font-size:19px}
 .hint{font-size:12px;color:#94a3b8}.feedback{text-align:center;min-height:24px;color:var(--cyan);padding-top:8px}
 .hidden{display:none!important}.progress{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin:9px 0 4px}
@@ -343,6 +344,7 @@ function stopTyping(){running=false;clearInterval(typingTimer);typingTimer=null}
 function gameOver(){over=true;stopTyping();$('typingOverlay').classList.remove('hidden');$('typingOverlay').innerHTML='<div><div style="font-size:48px">💥</div><h2>GAME OVER</h2><p>SCORE '+score+' · KILLS '+kills+'</p><button class="btn" id="retryTyping">↻ RETRY</button></div>';$('retryTyping').addEventListener('click',()=>{resetTyping();startTyping(gameMode)})}
 function tick(){if(!running||paused||over)return;let now=Date.now(),dt=Math.min(100,now-lastTick);lastTick=now;spawnElapsed+=dt;if((gameMode!=='stage'||!enemies.some(e=>e.boss))&&spawnElapsed>=Math.max(900,difficultySettings[difficulty].spawn-level*90)&&enemies.length<3){if(spawnEnemy())spawnElapsed=0}let changed=false;enemies.forEach(e=>{e.approach+=dt*(difficultySettings[difficulty].speed+level*difficultySettings[difficulty].levelSpeed);if(e.approach>=100){e.approach=0;base=Math.max(0,base-20);combo=0;changed=true;say('敵が基地に到達！ 耐久度 -20%','#fb7185')}});if(changed){updateStats();renderEnemies()}if(base<=0)gameOver()}
 function showModeSelect(){
+ $('arena').classList.add('menu-open');
  $('typingOverlay').classList.remove('hidden');
  $('typingOverlay').innerHTML=`
  <div class="mode-select">
@@ -365,7 +367,6 @@ function showModeSelect(){
   hard:'敵が速くなるよ！ボスHP 5 · 上級者向け'
  };
  document.querySelectorAll('.difficulty-btn').forEach(btn=>{
-  
   btn.classList.toggle('selected-difficulty',btn.dataset.difficulty===difficulty);
   btn.classList.toggle('secondary',btn.dataset.difficulty!==difficulty);
  });
@@ -383,7 +384,7 @@ function showModeSelect(){
  $('stageModeBtn').addEventListener('click',()=>startTyping('stage'));
  $('endlessModeBtn').addEventListener('click',()=>startTyping('endless'));
 }
-function startTyping(mode=gameMode){if(running)return;gameMode=mode;running=true;paused=false;over=false;lastTick=Date.now();spawnElapsed=0;$('modeLabel').textContent=gameMode==='stage'?'★ STAGE MODE · '+(kills+1)+' / '+STAGE_GOAL:'∞ ENDLESS MODE';$('modeHelp').textContent=gameMode==='stage'?'全30体を倒そう！29体のあとに大きなボスが登場（'+difficultySettings[difficulty].label+'・ボスHP '+difficultySettings[difficulty].bossHp+'）':'好きなだけ敵を倒そう！（'+difficultySettings[difficulty].label+'）';$('typingOverlay').classList.add('hidden');$('pauseTyping').textContent='Ⅱ 一時停止';if(!enemies.length)spawnEnemy();typingTimer=setInterval(tick,50);$('typingInput').focus()}
+function startTyping(mode=gameMode){if(running)return;$('arena').classList.remove('menu-open');gameMode=mode;running=true;paused=false;over=false;lastTick=Date.now();spawnElapsed=0;$('modeLabel').textContent=gameMode==='stage'?'★ STAGE MODE · '+(kills+1)+' / '+STAGE_GOAL:'∞ ENDLESS MODE';$('modeHelp').textContent=gameMode==='stage'?'全30体を倒そう！29体のあとに大きなボスが登場（'+difficultySettings[difficulty].label+'・ボスHP '+difficultySettings[difficulty].bossHp+'）':'好きなだけ敵を倒そう！（'+difficultySettings[difficulty].label+'）';$('typingOverlay').classList.add('hidden');$('pauseTyping').textContent='Ⅱ 一時停止';if(!enemies.length)spawnEnemy();typingTimer=setInterval(tick,50);$('typingInput').focus()}
 function stageClear(){over=true;stopTyping();$('typingOverlay').classList.remove('hidden');$('typingOverlay').innerHTML='<div><div style="font-size:42px">👑 ✨ 👑</div><h2>STAGE CLEAR!</h2><p>ボスをたおした！おめでとう！</p><p>SCORE '+score.toLocaleString()+' · KILLS '+kills+' · MAX COMBO '+combo+'</p><button class="btn" id="againStage">★ もう一度</button><button class="btn secondary" id="goEndless">∞ エンドレスで遊ぶ</button></div>';$('againStage').addEventListener('click',()=>{resetTyping();startTyping('stage')});$('goEndless').addEventListener('click',()=>{resetTyping();startTyping('endless')})}
 function resetTyping(){stopTyping();paused=false;over=false;enemies=[];target=null;seq=0;score=0;combo=0;kills=0;level=1;base=100;lastQuestion=null;shuffleQueue();spawnElapsed=0;clearInput();updateStats();renderEnemies();$('pauseTyping').textContent='Ⅱ 一時停止';showModeSelect();say('モードを選んでください')}
 $('pauseTyping').addEventListener('click',()=>{if(!running||over)return;paused=!paused;$('pauseTyping').textContent=paused?'▶ 再開':'Ⅱ 一時停止';$('typingOverlay').classList.toggle('hidden',!paused);if(paused){$('typingOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTyping">▶ 再開</button></div>';$('resumeTyping').addEventListener('click',()=>$('pauseTyping').click())}else{lastTick=Date.now();$('typingInput').focus()}});
