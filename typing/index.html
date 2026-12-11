@@ -388,6 +388,9 @@ function resetTyping(){stopTyping();paused=false;over=false;enemies=[];target=nu
 $('pauseTyping').addEventListener('click',()=>{if(!running||over)return;paused=!paused;$('pauseTyping').textContent=paused?'▶ 再開':'Ⅱ 一時停止';$('typingOverlay').classList.toggle('hidden',!paused);if(paused){$('typingOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTyping">▶ 再開</button></div>';$('resumeTyping').addEventListener('click',()=>$('pauseTyping').click())}else{lastTick=Date.now();$('typingInput').focus()}});
 $('resetTyping').addEventListener('click',resetTyping);
 
+// 初期画面を難易度・モード選択画面にセットアップ
+resetTyping();
+
 })();
 </script>
 </body>
