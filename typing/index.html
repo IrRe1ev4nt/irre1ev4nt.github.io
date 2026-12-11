@@ -48,18 +48,27 @@ input:focus{outline:2px solid #c39ae8}
 #tetrisGame .actions:first-child{position:sticky;top:56px;z-index:19;background:#fff4fb;padding:6px 0;border-radius:10px}
 #backToTyping{width:100%;font-size:15px}
 </style><style>
-body{max-width:100%;padding:16px;background:radial-gradient(circle at 15% 0,#fff 0,#fff1fa 42%,#eeeaff 100%);color:#694b78}
-main{max-width:820px}.top{align-items:center;flex-wrap:wrap}
+:root{color-scheme:light;--bg:#fff4fb;--panel:#fffaff;--line:#f2cce7;--cyan:#a66acb}
+body{background:radial-gradient(circle at 15% 5%,#fff 0,#fff1fa 35%,#eee8ff 100%);color:#694b78}
+.eyebrow{color:#b67bd2}.title{color:#805c9b;text-shadow:2px 2px 0 #ffe0f0}
+.panel{background:#fffaff;border-color:#efd5ed;box-shadow:0 5px 16px #c99bd322}
+.stat{background:linear-gradient(145deg,#fff,#fceafa);border-color:#efd5ed}
+.stat strong{color:#a875d1}.stat small,.hint{color:#a184ad}
+.btn{background:linear-gradient(135deg,#d69be9,#a9a2f5);color:#fff;box-shadow:0 3px 0 #9977c5}
+.secondary{background:linear-gradient(135deg,#b8d8f7,#c9b5ed);color:#fff}
+.bar{background:#f0ddec}.bar>i{background:linear-gradient(90deg,#a9e8d5,#f7a9d0)}
+.arena{border-color:#e9c9ec;background:radial-gradient(ellipse at center,#fff5fd,#f5eaff)}
+.monster .word{background:#f1dafa;color:#805c9b;border-color:#d4b5e8}
 .home-link{display:inline-block;padding:9px 13px;border-radius:999px;background:#fff;border:1px solid #efd5ed;color:#8b68a5;text-decoration:none;font-size:13px;font-weight:800}
-.title{font-size:clamp(20px,4vw,27px)}.panel{border-radius:16px}.arena{border-radius:16px}
-.btn{border-radius:999px}.pad{background:linear-gradient(135deg,#d69be9,#a9a2f5);border:0;box-shadow:0 3px 0 #9977c5}
-.board{background:#f7efff;border-color:#d6bce8}.cell{background:#fff0fb;border-color:#f1d9f0}
+.board{background:#f7efff;border-color:#d6bce8}
+.cell{background:#fff0fb;border-color:#f1d9f0}
+.pad{background:linear-gradient(135deg,#d69be9,#a9a2f5);color:white;border:0;border-radius:10px;padding:12px;font-size:19px;box-shadow:0 3px 0 #9977c5}
 </style></head>
 <body><main>
 <header class="top"><div><div class="eyebrow">✧･ﾟ: * MUCHOOJI GAMES * :･ﾟ✧</div><div class="title">ゆめかわタイピングアドベンチャー</div></div><a class="home-link" href="../../">← ゲーム一覧へ</a></header>
 <section id="typingGame">
-  <div class="stats">
-   <div class="stat"><strong id="score">0</strong><small>SCORE</small></div><div class="stat"><strong id="combo">0</strong><small>COMBO</small></div><div class="stat"><strong id="kills">0</strong><small>KILLS</small></div><div class="stat"><strong id="level">1</strong><small>LEVEL</small></div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+   <div class="stat"><strong id="score">0</strong><small>SCORE</small></div><div class="stat"><strong id="combo">0</strong><small>COMBO</small></div><div class="stat"><strong id="kills">0</strong><small>KILLS</small></div>
   </div>
   <div class="actions"><button class="btn" id="pauseTyping">Ⅱ 一時停止</button><button class="btn secondary" id="resetTyping">↻ リスタート</button></div>
   <div class="panel"><div class="progress"><span>🏰 基地の耐久度</span><b id="baseText">100%</b></div><div class="bar"><i id="baseBar"></i></div></div>
@@ -75,7 +84,6 @@ main{max-width:820px}.top{align-items:center;flex-wrap:wrap}
  </section>
 <p class="hint" style="text-align:center;margin-top:16px"><a class="home-link" href="../../">← ゲーム一覧へ戻る</a></p>
 </main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
-
 const words=[
  ['朝焼け','あさやけ'],
  ['夕焼け','ゆうやけ'],
@@ -235,7 +243,7 @@ function nextQuestion(){
   $('queueProgress').textContent=issued+' / '+words.length;
   return q;
 }
-function updateStats(){$('score').textContent=score.toLocaleString();$('combo').textContent=combo;$('kills').textContent=kills;$('level').textContent=level;$('baseText').textContent=base+'%';$('baseBar').style.width=base+'%';$('baseBar').style.background=base<30?'#f43f5e':base<60?'#fbbf24':'#34d399'}
+function updateStats(){$('score').textContent=score.toLocaleString();$('combo').textContent=combo;$('kills').textContent=kills;$('baseText').textContent=base+'%';$('baseBar').style.width=base+'%';$('baseBar').style.background=base<30?'#f43f5e':base<60?'#fbbf24':'#34d399'}
 function selectEnemy(e){target=e||null;$('targetWord').textContent=e?e.word:'？？？';$('targetHint').textContent=e?'読みを入力してください':'敵を選択してください';$('targetHp').textContent=e?'HP '+e.hp+'/'+e.max:'HP --';$('targetHpBar').style.width=e?(e.hp/e.max*100)+'%':'0%'}
 function renderEnemies(){$('enemyLayer').replaceChildren();enemies.forEach(e=>{let b=document.createElement('button');b.type='button';b.className='monster'+(e.boss?' boss':'');b.style.left=(10+e.approach*.74)+'%';b.style.top=(18+(e.id*43%62))+'%';let sprite=document.createElement('canvas');sprite.className='sprite';sprite.width=12;sprite.height=12;drawMonsterSprite(sprite,e.variant,e.boss);let word=document.createElement('span');word.className='word';word.textContent=e.boss?'★ '+e.word+' ★':e.word;let hp=document.createElement('span');hp.className='hp';let bar=document.createElement('i');bar.style.width=(100*e.hp/e.max)+'%';hp.append(bar);let st=document.createElement('span');st.className='hint';st.textContent=e.boss?'BOSS · HP '+e.hp:e.approach>=0?'接近 '+Math.floor(e.approach)+'%':'';b.append(sprite,word,hp,st);b.addEventListener('click',()=>{selectEnemy(e);$('typingInput').focus()});if(e===target)b.style.filter='drop-shadow(0 0 9px #22d3ee)';$('enemyLayer').append(b)});if(!target||!enemies.includes(target))selectEnemy(enemies[0]||null);else selectEnemy(target)}
 function spawnEnemy(){if(!running||paused||over||enemies.length>=3)return false;let q=nextQuestion();if(!q)return false;const boss=gameMode==='stage'&&kills>=STAGE_GOAL-1;if(boss){enemies=[];target=null;}let e={id:++seq,word:q[0],answer:q[1],hp:boss?3:1,max:boss?3:1,approach:0,variant:Math.floor(Math.random()*3),boss};enemies.push(e);if(!target)selectEnemy(e);renderEnemies();return true}
@@ -252,7 +260,5 @@ function stageClear(){over=true;stopTyping();$('typingOverlay').classList.remove
 function resetTyping(){stopTyping();paused=false;over=false;enemies=[];target=null;seq=0;score=0;combo=0;kills=0;level=1;base=100;lastQuestion=null;shuffleQueue();spawnElapsed=0;clearInput();updateStats();renderEnemies();$('pauseTyping').textContent='Ⅱ 一時停止';showModeSelect();say('モードを選んでください')}
 $('pauseTyping').addEventListener('click',()=>{if(!running||over)return;paused=!paused;$('pauseTyping').textContent=paused?'▶ 再開':'Ⅱ 一時停止';$('typingOverlay').classList.toggle('hidden',!paused);if(paused){$('typingOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTyping">▶ 再開</button></div>';$('resumeTyping').addEventListener('click',()=>$('pauseTyping').click())}else{lastTick=Date.now();$('typingInput').focus()}});
 $('resetTyping').addEventListener('click',resetTyping);
-
-resetTyping();
 
 })();</script></body></html>

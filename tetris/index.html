@@ -48,16 +48,25 @@ input:focus{outline:2px solid #c39ae8}
 #tetrisGame .actions:first-child{position:sticky;top:56px;z-index:19;background:#fff4fb;padding:6px 0;border-radius:10px}
 #backToTyping{width:100%;font-size:15px}
 </style><style>
-body{max-width:100%;padding:16px;background:radial-gradient(circle at 15% 0,#fff 0,#fff1fa 42%,#eeeaff 100%);color:#694b78}
-main{max-width:820px}.top{align-items:center;flex-wrap:wrap}
+:root{color-scheme:light;--bg:#fff4fb;--panel:#fffaff;--line:#f2cce7;--cyan:#a66acb}
+body{background:radial-gradient(circle at 15% 5%,#fff 0,#fff1fa 35%,#eee8ff 100%);color:#694b78}
+.eyebrow{color:#b67bd2}.title{color:#805c9b;text-shadow:2px 2px 0 #ffe0f0}
+.panel{background:#fffaff;border-color:#efd5ed;box-shadow:0 5px 16px #c99bd322}
+.stat{background:linear-gradient(145deg,#fff,#fceafa);border-color:#efd5ed}
+.stat strong{color:#a875d1}.stat small,.hint{color:#a184ad}
+.btn{background:linear-gradient(135deg,#d69be9,#a9a2f5);color:#fff;box-shadow:0 3px 0 #9977c5}
+.secondary{background:linear-gradient(135deg,#b8d8f7,#c9b5ed);color:#fff}
+.bar{background:#f0ddec}.bar>i{background:linear-gradient(90deg,#a9e8d5,#f7a9d0)}
+.arena{border-color:#e9c9ec;background:radial-gradient(ellipse at center,#fff5fd,#f5eaff)}
+.monster .word{background:#f1dafa;color:#805c9b;border-color:#d4b5e8}
 .home-link{display:inline-block;padding:9px 13px;border-radius:999px;background:#fff;border:1px solid #efd5ed;color:#8b68a5;text-decoration:none;font-size:13px;font-weight:800}
-.title{font-size:clamp(20px,4vw,27px)}.panel{border-radius:16px}.arena{border-radius:16px}
-.btn{border-radius:999px}.pad{background:linear-gradient(135deg,#d69be9,#a9a2f5);border:0;box-shadow:0 3px 0 #9977c5}
-.board{background:#f7efff;border-color:#d6bce8}.cell{background:#fff0fb;border-color:#f1d9f0}
+.board{background:#f7efff;border-color:#d6bce8}
+.cell{background:#fff0fb;border-color:#f1d9f0}
+.pad{background:linear-gradient(135deg,#d69be9,#a9a2f5);color:white;border:0;border-radius:10px;padding:12px;font-size:19px;box-shadow:0 3px 0 #9977c5}
 </style></head>
 <body><main>
 <header class="top"><div><div class="eyebrow">✧･ﾟ: * MUCHOOJI GAMES * :･ﾟ✧</div><div class="title">ゆめかわテトリス</div></div><a class="home-link" href="../../">← ゲーム一覧へ</a></header>
-<section id="tetrisGame" class="hidden">
+<section id="tetrisGame">
   
   <div class="actions"><button class="btn" id="pauseTetris">Ⅱ 一時停止</button><button class="btn secondary" id="resetTetris">↻ リスタート</button></div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><strong id="tScore">0</strong><small>SCORE</small></div><div class="stat"><strong id="tLines">0</strong><small>LINES</small></div><div class="stat"><strong id="tLevel">1</strong><small>LEVEL</small></div></div>
