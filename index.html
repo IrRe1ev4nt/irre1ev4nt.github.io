@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>むちょおじGAMES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f8;color:#292929;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+main{width:min(760px,calc(100% - 32px));margin:0 auto;padding:56px 0}
+header{padding-bottom:28px;border-bottom:1px solid #e5e5e7}
+h1{margin:0;font-size:clamp(27px,5vw,36px);letter-spacing:.02em;font-weight:800}
+.subtitle{margin:8px 0 0;color:#666;font-size:15px}
+section{margin-top:32px}
+h2{font-size:18px;margin:0 0 14px}
+.games{display:grid;gap:12px}
+.game{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:#fff;border:1px solid #e6e6e8;border-radius:12px}
+.game h3{margin:0;font-size:16px}
+.game p{margin:4px 0 0;color:#666;font-size:14px}
+.status{flex:none;color:#777;font-size:12px;white-space:nowrap}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #e5e5e7;color:#888;font-size:12px}
+@media(max-width:520px){main{padding:36px 0}.game{align-items:flex-start;flex-direction:column;gap:5px}.status{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>むちょおじGAMES</h1>
+    <p class="subtitle">オリジナルゲームを公開する個人ゲームサイトです。</p>
+  </header>
+
+  <section>
+    <h2>ゲーム一覧</h2>
+    <div class="games">
+      <article class="game">
+        <div>
+          <h3>ゆめかわタイピング</h3>
+          <p>ことばを入力して遊ぶタイピングゲーム。</p>
+        </div>
+        <span class="status">準備中</span>
+      </article>
+      <article class="game">
+        <div>
+          <h3>ぷちパズル</h3>
+          <p>気軽に遊べるパズルゲーム。</p>
+        </div>
+        <span class="status">準備中</span>
+      </article>
+      <article class="game">
+        <div>
+          <h3>スターキャッチ</h3>
+          <p>星を集めるミニゲーム。</p>
+        </div>
+        <span class="status">準備中</span>
+      </article>
+    </div>
+  </section>
+
+  <footer>© むちょおじGAMES</footer>
+</main>
+</body>
+</html>
