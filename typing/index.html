@@ -365,6 +365,7 @@ function showModeSelect(){
   hard:'敵が速くなるよ！ボスHP 5 · 上級者向け'
  };
  document.querySelectorAll('.difficulty-btn').forEach(btn=>{
+  
   btn.classList.toggle('selected-difficulty',btn.dataset.difficulty===difficulty);
   btn.classList.toggle('secondary',btn.dataset.difficulty!==difficulty);
  });
