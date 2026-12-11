@@ -19,8 +19,10 @@ h2{font-size:18px;margin:0 0 14px}
 .game h3{margin:0;font-size:16px}
 .game p{margin:4px 0 0;color:#666;font-size:14px}
 .status{flex:none;color:#777;font-size:12px;white-space:nowrap}
+a.play{display:inline-block;color:#fff;background:#292929;text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:7px}
+a.play:hover{background:#555}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid #e5e5e7;color:#888;font-size:12px}
-@media(max-width:520px){main{padding:36px 0}.game{align-items:flex-start;flex-direction:column;gap:5px}.status{white-space:normal}}
+@media(max-width:520px){main{padding:36px 0}.game{align-items:flex-start;flex-direction:column;gap:8px}.status{white-space:normal}}
 </style>
 </head>
 <body>
@@ -29,7 +31,6 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid #e5e5e7;color:#888;
     <h1>むちょおじGAMES</h1>
     <p class="subtitle">オリジナルゲームを公開する個人ゲームサイトです。</p>
   </header>
-
   <section>
     <h2>ゲーム一覧</h2>
     <div class="games">
@@ -38,7 +39,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid #e5e5e7;color:#888;
           <h3>ゆめかわタイピング</h3>
           <p>ことばを入力して遊ぶタイピングゲーム。</p>
         </div>
-        <span class="status">準備中</span>
+        <a class="play" href="./typing.html">プレイする</a>
       </article>
       <article class="game">
         <div>
@@ -56,7 +57,6 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid #e5e5e7;color:#888;
       </article>
     </div>
   </section>
-
   <footer>© むちょおじGAMES</footer>
 </main>
 </body>
