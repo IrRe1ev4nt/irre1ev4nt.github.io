@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4fb"><title>ゆめかわテトリス｜むちょおじGAMES</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111827;--line:#334155;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:#e2e8f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:900}.title{font-size:23px;font-weight:900}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tab,button{cursor:pointer;border:0;border-radius:9px;font-weight:800}.tab{flex:1;padding:13px;background:#1e293b;color:#94a3b8}.tab.active{background:#164e63;color:#a5f3fc;outline:1px solid #0891b2}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.stat{background:#1e293b;border:1px solid var(--line);border-radius:9px;padding:9px 3px;text-align:center}.stat strong{display:block;font-size:24px;color:var(--cyan)}.stat small{font-size:10px;color:#94a3b8}
+.actions{display:flex;gap:8px;margin:10px 0}.btn{padding:10px 14px;background:#0e7490;color:white}.secondary{background:#334155;color:#e2e8f0}
+.bar{height:11px;border-radius:8px;background:#334155;overflow:hidden}.bar>i{display:block;height:100%;background:#34d399;width:100%;transition:width .15s}
+.arena{height:270px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse,#172554,#080d1b);margin:12px 0}
+.arena:before{content:"";position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#64748b 1px,transparent 1px),linear-gradient(90deg,#64748b 1px,transparent 1px);background-size:32px 32px}
+.castle{position:absolute;right:8px;bottom:5px;font-size:36px;z-index:1}
+.monster{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:white;padding:0;z-index:2}
+.monster .sprite{width:58px;height:58px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #020617) drop-shadow(0 0 7px #a78bfa)}.monster.boss .sprite{width:72px;height:72px;filter:drop-shadow(0 0 10px #fbbf24)}.monster .word{background:#312e81;border:1px solid #818cf8;border-radius:5px;padding:2px 6px;font-weight:900;white-space:nowrap}.monster .hp{width:54px;height:5px;background:#475569;border-radius:5px;overflow:hidden}.monster .hp i{display:block;height:100%;background:#fb7185}
+.overlay{position:absolute;inset:0;z-index:4;background:#020617e8;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}.overlay h2{color:var(--cyan)}
+input{width:100%;padding:13px;background:#0f172a;border:2px solid #0891b2;border-radius:9px;color:white;text-align:center;font-size:19px}
+.hint{font-size:12px;color:#94a3b8}.feedback{text-align:center;min-height:24px;color:var(--cyan);padding-top:8px}
+.hidden{display:none!important}.progress{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin:9px 0 4px}
+#tetrisPanel{display:flex;flex-direction:column;align-items:center;gap:12px}.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(20,minmax(0,1fr));gap:2px;width:min(100%,300px);aspect-ratio:1/2;background:#020617;border:2px solid #475569;padding:4px;border-radius:7px}.cell{background:#172033;border:1px solid #1e293b;border-radius:2px}.padrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,300px)}.pad{background:#334155;color:white;border:1px solid #64748b;border-radius:8px;padding:12px;font-size:19px}.wide{width:min(100%,300px)}
+@media(max-width:420px){body{padding:12px}.title{font-size:19px}.arena{height:250px}.actions .btn{padding:9px 11px}}
+</style><style>
+:root{color-scheme:light;--bg:#fff4fb;--panel:#fffaff;--line:#f2cce7;--cyan:#a66acb}
+body{background:radial-gradient(circle at 15% 5%,#fff 0,#fff1fa 35%,#eee8ff 100%);color:#694b78}
+.eyebrow{color:#b67bd2}.title{color:#805c9b;text-shadow:2px 2px 0 #ffe0f0}
+.tab{background:#f7e7f5;color:#9d7ca8;box-shadow:0 3px 0 #e7c9e7}.tab.active{background:#e9d9ff;color:#7652a3;outline:2px solid #c6a5ef}
+.panel{background:#fffaff;border-color:#efd5ed;box-shadow:0 5px 16px #c99bd322}
+.stat{background:linear-gradient(145deg,#fff,#fceafa);border-color:#efd5ed}.stat strong{color:#a875d1}.stat small,.hint{color:#a184ad}
+.btn{background:linear-gradient(135deg,#d69be9,#a9a2f5);color:#fff;box-shadow:0 3px 0 #9977c5}.secondary{background:linear-gradient(135deg,#b8d8f7,#c9b5ed);color:#fff}
+.bar{background:#f0ddec}.bar>i{background:linear-gradient(90deg,#a9e8d5,#f7a9d0)}
+.arena{border-color:#e9c9ec;background:radial-gradient(ellipse at 50% 45%,#fff 0,#fce7f6 38%,#e8e2ff 100%);box-shadow:inset 0 0 35px #fff8}
+.arena:before{opacity:.35;background-image:radial-gradient(#fff 1.4px,transparent 1.5px),radial-gradient(#d9b8ef 1px,transparent 1.5px);background-size:28px 28px,43px 43px;background-position:0 0,13px 17px}
+.castle{filter:drop-shadow(0 2px 2px #d8b3e8)}
+.monster .sprite{width:66px;height:66px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #c99bce) drop-shadow(0 0 9px #fff)}
+.monster.boss .sprite{width:82px;height:82px;filter:drop-shadow(0 4px 0 #d6b06c) drop-shadow(0 0 13px #ffe7a6)}
+.monster .word{background:#fff7ff;border:1px solid #d9b7ec;color:#805b9b;box-shadow:0 2px 0 #e9c9ed}
+.monster .hp{background:#f4d9eb}.monster .hp i{background:linear-gradient(90deg,#ff9ebd,#c39aff)}
+.overlay{background:#fff4fbeF;color:#765987;backdrop-filter:blur(5px)}.overlay h2{color:#a36fc6;text-shadow:1px 2px #f9d5eb}
+input{background:#fff;border-color:#d7b5e8;color:#765987;box-shadow:inset 0 2px 6px #f3e3f2}
+input:focus{outline:2px solid #c39ae8}
+.feedback{color:#a36fc6}
+#targetWord{color:#9365b2}
+.board{background:#f8edfb;border-color:#dcbfe9}.cell{background:#f2e7f5;border-color:#e9d8ee}
+.pad{background:linear-gradient(135deg,#cbb5ed,#a9c9f3);border-color:#c6a9e0;color:white;box-shadow:0 3px 0 #9e8ac4}
+.tabs{position:sticky;top:0;z-index:20;padding:8px 0;background:linear-gradient(180deg,#fff4fb 75%,#fff4fb00);}
+#tetrisGame .actions:first-child{position:sticky;top:56px;z-index:19;background:#fff4fb;padding:6px 0;border-radius:10px}
+#backToTyping{width:100%;font-size:15px}
+</style><style>
+body{max-width:100%;padding:16px;background:radial-gradient(circle at 15% 0,#fff 0,#fff1fa 42%,#eeeaff 100%);color:#694b78}
+main{max-width:820px}.top{align-items:center;flex-wrap:wrap}
+.home-link{display:inline-block;padding:9px 13px;border-radius:999px;background:#fff;border:1px solid #efd5ed;color:#8b68a5;text-decoration:none;font-size:13px;font-weight:800}
+.title{font-size:clamp(20px,4vw,27px)}.panel{border-radius:16px}.arena{border-radius:16px}
+.btn{border-radius:999px}.pad{background:linear-gradient(135deg,#d69be9,#a9a2f5);border:0;box-shadow:0 3px 0 #9977c5}
+.board{background:#f7efff;border-color:#d6bce8}.cell{background:#fff0fb;border-color:#f1d9f0}
+</style></head>
+<body><main>
+<header class="top"><div><div class="eyebrow">✧･ﾟ: * MUCHOOJI GAMES * :･ﾟ✧</div><div class="title">ゆめかわテトリス</div></div><a class="home-link" href="../../">← ゲーム一覧へ</a></header>
+<section id="tetrisGame" class="hidden">
+  
+  <div class="actions"><button class="btn" id="pauseTetris">Ⅱ 一時停止</button><button class="btn secondary" id="resetTetris">↻ リスタート</button></div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><strong id="tScore">0</strong><small>SCORE</small></div><div class="stat"><strong id="tLines">0</strong><small>LINES</small></div><div class="stat"><strong id="tLevel">1</strong><small>LEVEL</small></div></div>
+  <div class="panel" id="tetrisPanel"><div class="board" id="tBoard"></div><div class="padrow"><button class="pad" id="leftBtn">←</button><button class="pad" id="rotateBtn">↻</button><button class="pad" id="downBtn">↓</button><button class="pad" id="rightBtn">→</button></div><button class="pad wide" id="dropBtn">⤓ HARD DROP</button><div class="hint">PC：矢印キーで移動・回転、スペースで落下。スマホ：画面のボタンで操作。</div><div class="overlay" id="tetrisOverlay"><div><div style="font-size:48px">🧱</div><h2>TETRIS</h2><p>ブロックを積んでラインを消そう！</p><button class="btn" id="startTetris">▶ START</button></div></div></div>
+ </section>
+<p class="hint" style="text-align:center;margin-top:16px"><a class="home-link" href="../../">← ゲーム一覧へ戻る</a></p>
+</main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+
+const shapes=[{c:'#22d3ee',m:[[1,1,1,1]]},{c:'#facc15',m:[[1,1],[1,1]]},{c:'#a78bfa',m:[[0,1,0],[1,1,1]]},{c:'#34d399',m:[[0,1,1],[1,1,0]]},{c:'#fb7185',m:[[1,1,0],[0,1,1]]},{c:'#60a5fa',m:[[1,0,0],[1,1,1]]},{c:'#fb923c',m:[[0,0,1],[1,1,1]]}];
+let board,piece,tScore=0,tLines=0,tBest=0,tRun=false,tPause=false,tTimer=null;
+function newPiece(){let s=shapes[Math.floor(Math.random()*shapes.length)];return {m:s.m.map(r=>r.slice()),c:s.c,x:3,y:0}}
+function resetTetris(){clearInterval(tTimer);tRun=false;tPause=false;board=Array.from({length:20},()=>Array(10).fill(''));piece=newPiece();tScore=0;tLines=0;$('tetrisOverlay').classList.remove('hidden');$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">🧱</div><h2>TETRIS</h2><button class="btn" id="startTetris">▶ START</button></div>';$('startTetris').addEventListener('click',startTetris);drawTetris()}
+function collision(dx=0,dy=0,m=piece.m){return m.some((r,y)=>r.some((v,x)=>v&&(piece.x+x+dx<0||piece.x+x+dx>=10||piece.y+y+dy>=20||(piece.y+y+dy>=0&&board[piece.y+y+dy][piece.x+x+dx]))))}
+function drawTetris(){if(!board)return;let cells=board.map(r=>r.slice());piece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&piece.y+y>=0&&piece.y+y<20&&piece.x+x>=0&&piece.x+x<10)cells[piece.y+y][piece.x+x]=piece.c}));$('tBoard').innerHTML=cells.flat().map(c=>'<div class="cell" style="'+(c?'background:'+c+';border-color:#bae6fd':'')+'"></div>').join('');$('tScore').textContent=tScore.toLocaleString();$('tLines').textContent=tLines;$('tLevel').textContent=1+Math.floor(tLines/10)}
+function lockPiece(){piece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&piece.y+y>=0)board[piece.y+y][piece.x+x]=piece.c}));let kept=board.filter(r=>r.some(v=>!v)),n=20-kept.length;while(kept.length<20)kept.unshift(Array(10).fill(''));board=kept;tLines+=n;tScore+=([0,100,300,500,800][n]||0)*(1+Math.floor(tLines/10));piece=newPiece();if(collision())endTetris();else drawTetris()}
+function down(){if(!tRun||tPause)return;if(!collision(0,1))piece.y++;else lockPiece();drawTetris()}
+function move(dx,dy){if(!tRun||tPause)return;if(!collision(dx,dy)){piece.x+=dx;piece.y+=dy;drawTetris()}else if(dy>0)lockPiece()}
+function rotate(){if(!tRun||tPause)return;let m=piece.m[0].map((_,i)=>piece.m.map(r=>r[i]).reverse());if(!collision(0,0,m))piece.m=m;drawTetris()}
+function hardDrop(){if(!tRun||tPause)return;while(!collision(0,1)){piece.y++;tScore+=2}lockPiece();drawTetris()}
+function startTetris(){if(tRun)return;tRun=true;tPause=false;$('tetrisOverlay').classList.add('hidden');let last=Date.now();tTimer=setInterval(()=>{if(!tRun||tPause)return;let now=Date.now();if(now-last>Math.max(90,750-Math.floor(tLines/10)*65)){down();last=now}},35)}
+function endTetris(){tRun=false;clearInterval(tTimer);tBest=Math.max(tBest,tScore);$('tetrisOverlay').classList.remove('hidden');$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">💥</div><h2>GAME OVER</h2><p>SCORE '+tScore+' · BEST '+tBest+'</p><button class="btn" id="retryTetris">↻ RETRY</button></div>';$('retryTetris').addEventListener('click',()=>{resetTetris();startTetris()})}
+$('pauseTetris').addEventListener('click',()=>{if(!tRun)return;tPause=!tPause;$('tetrisOverlay').classList.toggle('hidden',!tPause);if(tPause){$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTetris">▶ 再開</button></div>';$('resumeTetris').addEventListener('click',()=>$('pauseTetris').click())}});
+$('resetTetris').addEventListener('click',resetTetris);
+[['leftBtn',()=>move(-1,0)],['rightBtn',()=>move(1,0)],['downBtn',down],['rotateBtn',rotate],['dropBtn',hardDrop]].forEach(([id,fn])=>$(id).addEventListener('click',fn));
+
+document.addEventListener('keydown',e=>{
+ if(!tRun||tPause)return;
+ if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key)){
+  e.preventDefault();
+  if(e.key==='ArrowLeft')move(-1,0);
+  if(e.key==='ArrowRight')move(1,0);
+  if(e.key==='ArrowDown')down();
+  if(e.key==='ArrowUp')rotate();
+  if(e.key===' ')hardDrop();
+ }
+});
+resetTetris();
+
+})();</script></body></html>
